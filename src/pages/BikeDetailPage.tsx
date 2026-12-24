@@ -6,7 +6,15 @@ import { useCart } from '../context/CartContext'
 import { InquiryForm } from '../components/InquiryForm'
 import type { Bike } from '../data/bikes'
 
-export function BikeDetailPage({ onTour }: { onTour: (bike: Bike) => void }) {
+export function BikeDetailPage({
+  onTour,
+  onOpenChat,
+  onBookCallback,
+}: {
+  onTour: (bike: Bike) => void
+  onOpenChat: () => void
+  onBookCallback: (bikeId?: string) => void
+}) {
   const { id } = useParams()
   const bike = id ? getBike(id) : undefined
   const { add } = useCart()
@@ -77,6 +85,20 @@ export function BikeDetailPage({ onTour }: { onTour: (bike: Bike) => void }) {
             className="rounded-full bg-volt px-5 py-3 font-bold text-black"
           >
             Add to cart
+          </button>
+          <button
+            type="button"
+            onClick={onOpenChat}
+            className="rounded-full border border-line px-5 py-3 font-bold text-neutral-200 hover:border-volt hover:text-volt"
+          >
+            Chat with Sales AI
+          </button>
+          <button
+            type="button"
+            onClick={() => onBookCallback(bike.id)}
+            className="rounded-full border border-line px-5 py-3 font-bold text-neutral-200 hover:border-volt hover:text-volt"
+          >
+            Book a Callback
           </button>
         </div>
         <div className="mt-8 rounded-2xl border border-line bg-panel p-5">

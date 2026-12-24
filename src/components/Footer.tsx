@@ -1,7 +1,13 @@
 import { Link } from 'react-router-dom'
 import { LOGO, ORDER_EMAIL } from '../lib/assets'
 
-export function Footer() {
+export function Footer({
+  onOpenChat,
+  onBookCallback,
+}: {
+  onOpenChat: () => void
+  onBookCallback: () => void
+}) {
   return (
     <footer className="mt-16 border-t border-line bg-[#080808] px-4 py-10 text-center sm:px-6">
       <img
@@ -18,7 +24,7 @@ export function Footer() {
           {ORDER_EMAIL}
         </a>
       </p>
-      <div className="mt-4 flex justify-center gap-5 text-sm text-neutral-400">
+      <div className="mt-4 flex flex-wrap justify-center gap-5 text-sm text-neutral-400">
         <Link to="/bikes" className="hover:text-volt">
           Lineup
         </Link>
@@ -28,6 +34,12 @@ export function Footer() {
         <Link to="/contact" className="hover:text-volt">
           Contact
         </Link>
+        <button type="button" onClick={onOpenChat} className="hover:text-volt">
+          Sales AI
+        </button>
+        <button type="button" onClick={onBookCallback} className="hover:text-volt">
+          Book a Callback
+        </button>
       </div>
     </footer>
   )

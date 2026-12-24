@@ -2,7 +2,7 @@ import { FORMSUBMIT_URL, MAILTO, ORDER_EMAIL } from './assets'
 
 export type InquiryPayload = {
   name: string
-  email: string
+  email?: string
   phone?: string
   subject: string
   message: string
@@ -19,7 +19,7 @@ export type InquiryResult = {
 export async function sendInquiry(payload: InquiryPayload): Promise<InquiryResult> {
   const body = {
     name: payload.name,
-    email: payload.email,
+    email: payload.email ?? '',
     phone: payload.phone ?? '',
     bike: payload.bike ?? '',
     cart: payload.cart ?? '',
@@ -27,7 +27,7 @@ export async function sendInquiry(payload: InquiryPayload): Promise<InquiryResul
     _subject: payload.subject,
     _captcha: 'false',
     _template: 'table',
-    _replyto: payload.email,
+    _replyto: payload.email ?? '',
   }
 
   try {
@@ -59,7 +59,7 @@ export async function sendInquiry(payload: InquiryPayload): Promise<InquiryResul
 export function buildMailto(payload: InquiryPayload): string {
   const lines = [
     `Name: ${payload.name}`,
-    `Email: ${payload.email}`,
+    payload.email ? `Email: ${payload.email}` : '',
     payload.phone ? `Phone: ${payload.phone}` : '',
     payload.bike ? `Bike: ${payload.bike}` : '',
     payload.cart ? `Cart:\n${payload.cart}` : '',
