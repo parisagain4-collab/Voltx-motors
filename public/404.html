@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>VoltX Motors</title>
+    <script>
+      const path = window.location.pathname.replace(/\/$/, '')
+      const repo = '/Voltx-motors'
+      const rest = path.startsWith(repo) ? path.slice(repo.length) : path
+      window.location.replace('./#' + (rest || '/'))
+    </script>
+  </head>
+  <body>
+    <p>Redirecting to VoltX Motors…</p>
+  </body>
+</html>

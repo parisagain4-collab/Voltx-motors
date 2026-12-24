@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Orbitron", sans-serif;
+  --font-body: "Rajdhani", sans-serif;
+  --color-volt: #00ff88;
+  --color-volt-dim: #00cc66;
+  --color-amber: #ffaa00;
+  --color-ink: #0a0a0a;
+  --color-panel: #151515;
+  --color-line: #222222;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #0a0a0a;
+  color: #e0e0e0;
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+}
+
+img {
+  max-width: 100%;
+}
+
+::selection {
+  background: #00ff88;
+  color: #000;
+}
+
+.volt-glow {
+  box-shadow: 0 0 30px rgba(0, 255, 136, 0.28);
+}
