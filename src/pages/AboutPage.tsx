@@ -1,7 +1,13 @@
 import { BIKES, formatPrice } from '../data/bikes'
 import { bikeImage, LOGO } from '../lib/assets'
 
-export function AboutPage() {
+export function AboutPage({
+  onOpenChat,
+  onBookCallback,
+}: {
+  onOpenChat: () => void
+  onBookCallback: () => void
+}) {
   return (
     <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
       <div className="text-center">
@@ -64,6 +70,23 @@ export function AboutPage() {
             <p className="mt-2 text-neutral-400">{copy}</p>
           </div>
         ))}
+      </div>
+
+      <div className="mt-10 flex flex-wrap justify-center gap-3">
+        <button
+          type="button"
+          onClick={onOpenChat}
+          className="rounded-full bg-volt px-6 py-3 font-bold text-black"
+        >
+          Chat with Sales AI
+        </button>
+        <button
+          type="button"
+          onClick={onBookCallback}
+          className="rounded-full border border-volt px-6 py-3 font-bold text-volt"
+        >
+          Book a Callback
+        </button>
       </div>
     </section>
   )

@@ -15,9 +15,11 @@ const links = [
 export function Header({
   onOpenCart,
   onOpenChat,
+  onBookCallback,
 }: {
   onOpenCart: () => void
   onOpenChat: () => void
+  onBookCallback: () => void
 }) {
   const { count } = useCart()
   const [open, setOpen] = useState(false)
@@ -52,7 +54,14 @@ export function Header({
             onClick={onOpenChat}
             className="text-base font-semibold text-neutral-200 hover:text-volt"
           >
-            Rider chat
+            Sales AI
+          </button>
+          <button
+            type="button"
+            onClick={onBookCallback}
+            className="rounded-full bg-volt px-4 py-1.5 text-sm font-bold text-black hover:bg-volt-dim"
+          >
+            Book a Callback
           </button>
         </nav>
 
@@ -102,7 +111,17 @@ export function Header({
               }}
               className="flex items-center gap-2 text-left text-lg font-semibold text-volt"
             >
-              <Zap size={18} /> Rider chat
+              <Zap size={18} /> Chat with Sales AI
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false)
+                onBookCallback()
+              }}
+              className="text-left text-lg font-semibold text-white"
+            >
+              Book a Callback
             </button>
           </div>
         </div>

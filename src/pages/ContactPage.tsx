@@ -1,7 +1,13 @@
 import { InquiryForm } from '../components/InquiryForm'
 import { ORDER_EMAIL } from '../lib/assets'
 
-export function ContactPage() {
+export function ContactPage({
+  onOpenChat,
+  onBookCallback,
+}: {
+  onOpenChat: () => void
+  onBookCallback: () => void
+}) {
   return (
     <section className="mx-auto grid max-w-5xl gap-8 px-4 py-12 lg:grid-cols-2 sm:px-6">
       <div>
@@ -18,6 +24,22 @@ export function ContactPage() {
           <li>Sur-Ron Light Bee X, RFN Warrior, and custom electrics</li>
           <li>Virtual tours available on every listing</li>
         </ul>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <button
+            type="button"
+            onClick={onOpenChat}
+            className="rounded-full bg-volt px-5 py-3 font-bold text-black"
+          >
+            Chat with Sales AI
+          </button>
+          <button
+            type="button"
+            onClick={onBookCallback}
+            className="rounded-full border border-volt px-5 py-3 font-bold text-volt"
+          >
+            Book a Callback
+          </button>
+        </div>
       </div>
       <div className="rounded-2xl border border-line bg-panel p-5">
         <InquiryForm subject="VoltX Motors contact" submitLabel="Send message" />

@@ -5,7 +5,15 @@ import { bikeImage, HERO } from '../lib/assets'
 import { BikeCard } from '../components/BikeCard'
 import type { Bike } from '../data/bikes'
 
-export function HomePage({ onTour }: { onTour: (bike: Bike) => void }) {
+export function HomePage({
+  onTour,
+  onOpenChat,
+  onBookCallback,
+}: {
+  onTour: (bike: Bike) => void
+  onOpenChat: () => void
+  onBookCallback: () => void
+}) {
   const featured = BIKES.filter((bike) =>
     ['light-bee-x-black', 'orange-performance', 'rfn-warrior', 'custom-garage'].includes(
       bike.id,
@@ -28,19 +36,33 @@ export function HomePage({ onTour }: { onTour: (bike: Bike) => void }) {
             Premium Sur-Ron Light Bee X and electric dirt bikes. Custom builds, instant
             torque, zero emissions.
           </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <div className="mx-auto mt-8 grid max-w-xl grid-cols-1 gap-3 sm:grid-cols-2">
             <Link
               to="/bikes"
-              className="rounded-full bg-volt px-8 py-3 font-display text-sm font-bold tracking-wide text-black hover:shadow-[0_10px_30px_rgba(0,255,136,0.4)]"
+              className="rounded-full bg-volt px-6 py-3 text-center font-display text-sm font-bold tracking-wide text-black hover:shadow-[0_10px_30px_rgba(0,255,136,0.4)]"
             >
               EXPLORE BIKES
             </Link>
             <Link
               to="/gallery"
-              className="rounded-full border border-white/40 px-8 py-3 font-display text-sm font-bold tracking-wide text-white"
+              className="rounded-full border border-white/40 px-6 py-3 text-center font-display text-sm font-bold tracking-wide text-white"
             >
               SHOP PHOTOS
             </Link>
+            <button
+              type="button"
+              onClick={onOpenChat}
+              className="rounded-full border border-volt px-6 py-3 font-display text-sm font-bold tracking-wide text-volt"
+            >
+              CHAT WITH SALES AI
+            </button>
+            <button
+              type="button"
+              onClick={onBookCallback}
+              className="rounded-full bg-white/10 px-6 py-3 font-display text-sm font-bold tracking-wide text-white"
+            >
+              BOOK A CALLBACK
+            </button>
           </div>
         </div>
       </section>
